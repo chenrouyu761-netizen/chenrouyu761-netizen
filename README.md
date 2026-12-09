@@ -1,16 +1,38 @@
-## Hi there 👋
+# 你好，我是陈柔羽 (Rouyu Chen) 👋
 
-<!--
-**chenrouyu761-netizen/chenrouyu761-netizen** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**2027 届应用统计学本科 · 广州数据分析 / 统计建模 / 风险控制实习**
 
-Here are some ideas to get you started:
+> 🟢 **2027 春节后可立即到岗** ｜ 🗓️ **每周出勤 4–5 天** ｜ 🎯 **可连续实习 3–6 个月 · 寻求转正**  
+> 🌐 **在线个人作品集**：[https://chenrouyu761-netizen.github.io/](https://chenrouyu761-netizen.github.io/) ｜ ✉️ **联系邮箱**：`3157282415@qq.com`
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+## 🛠️ 核心技能栈
+
+- **数据提取与处理**：SQL（窗口函数 / CTE / Cohort 同期群留存 / 多表建库与索引）、Excel 数据透视表与口径治理
+- **统计推断与预测建模**：Python（`pandas` / `numpy` / `scipy` / `statsmodels` / `scikit-learn` / `XGBoost`）、R 语言；假设检验（Mann-Whitney U / 卡方检验 / 效应量）、迭代 VIF 多重共线性排查、逻辑回归（Odds Ratio / 95% CI）、K-Means 聚类
+- **商业决策与可视化**：RFM 客户价值分层、成本收益最优阈值寻优、Matplotlib / Seaborn 决策级可视化报告
+
+---
+
+## 📊 端到端实战项目（均基于真实公开数据集）
+
+### 1. 用户流失预测与挽留成本最优决策模型（Telco Customer Churn）
+- **数据与方法**：OpenML 真实电信用户数据（清洗后 **7,032 人**，流失率 **26.58%**）；完成 19 项统计假设检验 → 迭代 VIF 排查（剔除 `MonthlyCharges` VIF=870.24 与 `TotalCharges` VIF=10.81，最大 VIF 降至 **2.80**）→ `statsmodels.Logit` 可解释归因 + `XGBoost` 对比 → 期望净收益函数 $\text{Profit}(t) = 55\cdot TP - 20\cdot FP$ 阈值寻优。
+- **核心量化成果**：
+  - **模型排序**：XGBoost **ROC-AUC = 0.8377**（PR-AUC = 0.6484）优于逻辑回归 **0.8336**（Pseudo $R^2$ = 0.2865）
+  - **关键归因（Odds Ratio）**：光纤宽带为头号危险因子（**OR = 2.47**），电子支票 **OR = 1.48**；两年期合约为最强保护因子（**OR = 0.25**，降险 75%），在网时长每 +1 SD 降险 55.3%（**OR = 0.45**）
+  - **商业增益**：将拦截阈值从默认 `0.50` 下调至最优 **`0.35`**，测试集（N=1,407）预期净收益由 ¥8,715 升至 **¥10,710（+22.9%，ROI = 108.8%）**，规模化至全量池预计创造净收益约 **¥53,527/轮**
+
+### 2. 电商用户消费行为与 RFM 客户价值分群全链路分析
+- **数据与方法**：UCI *Online Retail* 真实跨境电商流水（原始 **541,909 行** → 清洗后 **397,884 行**，保留率 **73.42%**）；SQLite 建库 + SQL 窗口函数构建 13 个首单队列 Cohort 留存矩阵 + `log1p` 对数变换与 Z-Score 标准化 K-Means 聚类（手肘拐点强度 **0.1426** 选定最优 **K = 4**）。
+- **核心量化成果**：
+  - **经营盘面**：有效订单 **18,532 笔**、独立客户 **4,338 人**、总 GMV **£8,911,407.90**、平均客单价 **£480.87**、全量退单率 **14.81%**
+  - **留存洞察**：2011 年新客次月（M1）留存集中在 **15.0%–24.0%**，老客队列在 11 月旺季复购飙升至 **50.3%**
+  - **二八效应分群**：**16.60%** 核心高价值 VIP（720 人）贡献 **64.94%** GMV；针对重要深耕群（26.79%）与新近潜力群（20.22%）提出 45–60 天流失预警与首单 30 天二单培育策略，预计撬动 **£350K–£500K** 增量 GMV
+
+---
+
+## 🎓 学术背景
+- **主修课程**：多元统计分析、应用回归分析、抽样技术、时间序列分析、概率论与数理统计、非参数统计、计量经济学、数据库原理与 SQL
+- **毕业论文方向**：《广东省 21 市外贸竞争力影响因素实证研究》
